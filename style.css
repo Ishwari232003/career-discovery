@@ -1,0 +1,578 @@
+/* ─────────────────────────────────────────
+   Career Discovery Platform — style.css
+   Bold dark theme with neon green accents
+   ───────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #0a0a0a;
+  --bg2:        #111111;
+  --bg3:        #1a1a1a;
+  --border:     #2a2a2a;
+  --border-md:  #3a3a3a;
+  --text-1:     #f0ede8;
+  --text-2:     #888580;
+  --text-3:     #555250;
+  --accent:     #c8f135;
+  --accent-dim: #a8cc20;
+  --accent-glow:rgba(200,241,53,0.15);
+  --gold:       #f5c842;
+  --silver:     #b0b8c8;
+  --bronze:     #d4845a;
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-md); border-radius: 4px; }
+
+body {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── ANIMATED BACKGROUND GRID ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,241,53,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,241,53,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app { position: relative; z-index: 1; }
+
+/* ── HEADER ── */
+.header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+.tagline {
+  font-size: 13px;
+  color: var(--text-3);
+  letter-spacing: 0.3px;
+}
+
+/* ── CONTAINER ── */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+/* ── PAGE SWITCHING ── */
+.page { display: none; }
+.page.active { display: block; animation: fadeUp 0.4s ease; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── HERO SECTION ── */
+.hero {
+  margin-bottom: 3rem;
+  padding: 2.5rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  background: rgba(200,241,53,0.08);
+  border: 1px solid rgba(200,241,53,0.2);
+  border-radius: 100px;
+}
+
+.hero-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: var(--text-1);
+}
+
+.hero-title span {
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--text-2);
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+/* ── SECTION LABELS ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin: 2rem 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── SKILL CHIPS ── */
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.skill-chip {
+  padding: 8px 16px;
+  border: 1px solid var(--border-md);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  cursor: pointer;
+  background: var(--bg2);
+  color: var(--text-2);
+  transition: all 0.2s ease;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-glow);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.skill-chip:hover {
+  border-color: var(--accent);
+  color: var(--text-1);
+  transform: translateY(-1px);
+}
+
+.skill-chip:hover::before { opacity: 1; }
+
+.skill-chip.selected {
+  background: var(--accent);
+  color: #0a0a0a;
+  border-color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 0 16px rgba(200,241,53,0.3);
+}
+
+.skill-chip.selected::before { opacity: 0; }
+
+/* ── COUNTER + BUTTON ── */
+.bottom-bar {
+  position: sticky;
+  bottom: 0;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 50;
+}
+
+.counter {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.counter span {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.find-btn {
+  padding: 12px 28px;
+  background: var(--accent);
+  color: #0a0a0a;
+  border: none;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.find-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.find-btn:not(:disabled):hover {
+  background: #d4ff40;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(200,241,53,0.3);
+}
+
+.find-btn:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* ── RESULTS PAGE ── */
+.results-header {
+  margin-bottom: 2rem;
+}
+
+.back-btn {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  padding: 8px 16px;
+  margin-bottom: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  border-color: var(--border-md);
+  color: var(--text-1);
+}
+
+.results-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  margin-bottom: 6px;
+}
+
+.results-sub {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+/* ── CAREER CARDS ── */
+.career-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.career-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--border);
+  transition: background 0.25s;
+}
+
+.career-card:hover {
+  border-color: var(--border-md);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+.career-card:hover::before { background: var(--accent); }
+.career-card.open { border-color: var(--border-md); }
+.career-card.open::before { background: var(--accent); }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* rank badge */
+.rank-badge {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800;
+  flex-shrink: 0;
+  font-family: 'Clash Display', sans-serif;
+  letter-spacing: 0;
+}
+
+.rank-badge.gold   {
+  background: rgba(245,200,66,0.15);
+  color: var(--gold);
+  border: 1px solid rgba(245,200,66,0.3);
+}
+.rank-badge.silver {
+  background: rgba(176,184,200,0.12);
+  color: var(--silver);
+  border: 1px solid rgba(176,184,200,0.25);
+}
+.rank-badge.bronze {
+  background: rgba(212,132,90,0.12);
+  color: var(--bronze);
+  border: 1px solid rgba(212,132,90,0.25);
+}
+
+.card-body { flex: 1; min-width: 0; }
+
+.career-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--text-1);
+  margin-bottom: 6px;
+}
+
+.career-desc {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+/* match bar */
+.match-bar-wrap { margin-top: 16px; }
+
+.match-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 6px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.match-label span:last-child {
+  color: var(--accent);
+}
+
+.match-bar-bg {
+  height: 4px;
+  background: var(--bg3);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.match-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+  border-radius: 10px;
+  width: 0%;
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 8px rgba(200,241,53,0.4);
+}
+
+/* salary pill */
+.salary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: var(--bg3);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  letter-spacing: 0.2px;
+}
+
+.salary-pill::before {
+  content: '₹';
+  color: var(--accent);
+  font-size: 13px;
+}
+
+/* chevron */
+.chevron {
+  font-size: 11px;
+  color: var(--text-3);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+  margin-top: 6px;
+  width: 24px; height: 24px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.career-card.open .chevron { transform: rotate(180deg); }
+
+/* ── CARD DETAIL ── */
+.card-detail {
+  display: none;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.career-card.open .card-detail { display: block; animation: fadeUp 0.3s ease; }
+
+.detail-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 12px;
+}
+
+/* roadmap */
+.roadmap-steps { display: flex; flex-direction: column; gap: 0; }
+
+.roadmap-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-2);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.6;
+}
+
+.roadmap-step:last-child { border-bottom: none; }
+
+.step-dot {
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800;
+  flex-shrink: 0;
+  color: var(--accent);
+  font-family: 'Clash Display', sans-serif;
+}
+
+/* no results */
+.no-results {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--text-3);
+  font-size: 15px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+
+/* ── LOADING STATE ── */
+.loading-text {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-3);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.loading-dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 520px) {
+  .container { padding: 1.5rem 1rem 2rem; }
+  .hero { padding: 1.5rem; }
+  .hero-title { font-size: 26px; }
+  .bottom-bar { padding: 1rem; }
+  .find-btn { padding: 12px 20px; font-size: 13px; }
+}
